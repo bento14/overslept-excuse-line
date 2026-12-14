@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""The Funniest Excuse You Overslept With (make.fun entry).
+"""The Funniest Excuse You Overslept With (make.fun entry, v2).
 
 Writes exactly one line to entry.txt: no trailing newline, no second
 line, no explainer. Before writing, the program checks the line
-against the competition's own gate (UTF-8 text of 1 to 120 characters,
-not only whitespace) and exits loudly instead of shipping a line that
-would fail.
+against the competition's own gate (UTF-8 text of 1 to 120
+characters, not only whitespace) and exits loudly instead of
+shipping a line that would fail.
 
-The joke twists the classic advice — put your phone across the room so
-you have to get up — by letting the sleeper sabotage it himself:
-sleepwalking me fetches the phone, hits snooze, and tucks them both
-back in. The concrete scene carries it, and the punch lands last.
+The v1 sleepwalking-phone line collapsed in round 2, so v2 changes
+angle entirely: the alarm's own label gives the sleeper his motive.
+A 6 a.m. alarm labeled 'Gym' is not an alarm at all, it is spam,
+and spam gets reported, not obeyed. Motive, verdict, back to sleep.
 """
 
 import os
@@ -18,16 +18,16 @@ import sys
 
 MAX_CHARS = 120
 
-# The line in three beats: the sensible setup, the self-sabotage,
-# and the punch. Kept as parts so each beat can be read on its own.
-SETUP = "I put my phone across the room"
-SABOTAGE = "sleepwalking me fetched it, hit snooze"
-PUNCH = "and tucked us both back in."
+# The line in three beats: the mislabeled alarm, the spam verdict,
+# and the consequence. Kept as parts so each beat reads on its own.
+SETUP = "My 6 a.m. alarm was labeled 'Gym,'"
+VERDICT = "so I reported it as spam"
+PUNCH = "and went back to sleep."
 
 
 def build_line():
     """Join the three beats into the single entry line."""
-    return "%s; %s, %s" % (SETUP, SABOTAGE, PUNCH)
+    return "%s %s %s" % (SETUP, VERDICT, PUNCH)
 
 
 def resolve_output_path():
